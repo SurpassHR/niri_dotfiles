@@ -1,0 +1,24 @@
+# 这是一个黑名单文件，包含以下关键字的命令将不会被记录和恢复
+# 支持 # 注释
+# 文件位置: $HOME/.config/niri/restore-blacklist.txt
+
+# 脚本自身 (必须屏蔽，防止递归死循环)
+session-recorder.sh
+session-restore.sh
+
+# 系统工具
+niri
+/usr/libexec/
+polkit
+swww-daemon
+waybar
+fcitx5
+dunst
+mako
+xdg-desktop-portal
+xwayland-satellite
+
+# 你不想自动恢复的特定应用
+steam
+mpv
+vlc

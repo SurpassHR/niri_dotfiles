@@ -1,0 +1,11 @@
+[Unit]
+Description=Cliphist clipboard history daemon
+After=graphical.target
+
+[Service]
+ExecStart=/usr/bin/wl-paste --watch cliphist store
+Restart=always
+
+[Install]
+WantedBy=default.target
+

@@ -1,0 +1,241 @@
+/* ~/.config/waybar/style.css */
+
+@import "./colors.less";
+
+* {
+  /* 优先级：等宽字体 -> 彩色 Emoji 字体 */
+  font-family: "Maple Mono NF CN";
+  font-weight: bold;
+  font-size: 13px;
+  border-radius: 0;
+  box-shadow: none;
+  /* 关键：给所有内容加微弱阴影，大幅提升 Emoji 在彩色背景下的识别度 */
+  text-shadow: 0px 0px 4px rgba(0, 0, 0, 0.4);
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+*:hover {
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+*:active {
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+#waybar {
+    background: transparent;
+}
+
+window#waybar {
+    /* background-color: @background; */
+    background-color: transparent;
+    margin: 10px 15px;
+    transition-property: background-color;
+    transition-duration: .5s;
+    /* border-radius: 12px; */
+}
+
+window#waybar.hidden {
+    opacity: 0.2; /* 调试用：先设置成 0.2 看看还在不在，成功后再改为 0 */
+}
+
+/* --- 具体模块样式优化 --- */
+/* --- 任务栏样式 --- */
+#taskbar {
+  margin: 4px 0;
+  /* padding: 2px 10px; */
+}
+
+#taskbar button {
+  margin: 0 4px;
+  /* padding: 2px 8px; */
+  border-radius: 8px;
+  color: @foreground;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+#taskbar button.active {
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid @foreground;
+}
+
+#clock {
+  border-radius: 8px;
+  font-weight: bold;
+  color: @foreground;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid @foreground;
+}
+
+#custom-trash {
+  border-radius: 8px;
+  color: @foreground;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid @foreground;
+}
+
+/* 悬停效果 */
+#cpu:hover,
+#network:hover,
+#pulseaudio:hover,
+#custom-nvidia:hover,
+#custom-brightness:hover,
+#custom-trash:hover,
+#custom-theme:hover {
+  opacity: 0.7;
+}
+
+/* 通用模块样式 */
+#clock,
+#network,
+#pulseaudio,
+#backlight,
+#battery,
+#cpu,
+#memory,
+#custom-nvidia,
+#custom-brightness,
+#custom-theme,
+#custom-trash,
+#tray {
+  color: @foreground; /* 大多数背景较亮，文字用深色 */
+  margin: 4px 0;
+  padding: 2px 10px;
+}
+
+#cpu {
+  padding: 2px 4px 2px 10px;
+}
+
+#memory {
+  padding: 2px 10px 2px 4px;
+}
+
+#network {
+  border-radius: 8px;
+  font-weight: bold;
+  color: @foreground;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid @foreground;
+}
+
+#custom-theme {
+  border-radius: 8px;
+  font-weight: bold;
+  color: @foreground;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid @foreground;
+}
+
+#custom-brightness {
+  border-radius: 8px;
+  font-weight: bold;
+  color: @foreground;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid @foreground;
+}
+
+#pulseaudio {
+  border-radius: 8px;
+  font-weight: bold;
+  color: @foreground;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid @foreground;
+}
+
+#pulseaudio.sink-muted {
+  background-color: @color0;
+  color: @foreground;
+}
+
+#clock,
+#custom-trash,
+#custom-theme,
+#custom-brightness,
+#pulseaudio {
+    margin: 4px 2px;
+}
+
+@keyframes nvidia-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@define-color nvidia-green rgba(117, 185, 0, 0.5); /* NVIDIA 绿色主色调 */
+@define-color nvidia-dark-green rgba(61, 96, 0, 0.5); /* 深绿色调 */
+@define-color nvidia-dark rgba(26, 26, 26, 0.5);  /* 深黑色调 */
+
+#custom-nvidia {
+  color: #ffffff;
+  font-weight: bold;
+  /* 这种渐变带有一点黑色金属质感 */
+  background: linear-gradient(270deg, @nvidia-green, @nvidia-dark-green, @nvidia-dark);
+  background-size: 400% 400%;
+  border-radius: 8px;
+  padding: 0 12px;
+  margin: 4px 0;
+  border: 1px solid rgba(177, 255, 0, 0.5);
+  /* 绑定动画 */
+  animation: nvidia-flow 3s ease infinite;
+}
+
+/* 基础配色定义 */
+@define-color intel-matte rgba(0, 28, 49, 0.5);  /* 极深哑光蓝 */
+@define-color intel-vibrant rgba(0, 198, 253, 0.5); /* 极光蓝 */
+@define-color intel-classic rgba(0, 112, 197, 0.5); /* 经典蓝 */
+
+#cpu, #memory {
+  color: @intel-vibrant; /* 平时只有文字是蓝色的 */
+  background-color: #111111; /* 平时背景几乎是黑色的，融入状态栏 */
+  font-weight: bold;
+  border: 1px solid @intel-vibrant;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); /* 优雅的缓动过渡 */
+}
+
+#cpu {
+  border-radius: 8px 0 0 8px;
+  margin-right: 0;
+  padding-left: 12px;
+  border: 1px solid rgba(0, 170, 255, 0.5);
+  border-right: none; /* 去掉中间的缝隙线 */
+}
+
+#memory {
+  border-radius: 0 8px 8px 0;
+  margin-left: 0;
+  padding-right: 12px;
+  border: 1px solid rgba(0, 170, 255, 0.5);
+  border-left: none;;
+}
+
+#tray {
+  border-radius: 8px;
+  color: @foreground;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid @foreground;
+}
+
+/* #custom-nvidia,
+#group-hardware,
+#network {
+     padding: 0px;
+     margin-top: 3px;
+     margin-bottom: 3px;
+     margin-right: 6px;
+     margin-left: 6px;
+     padding-right: 4px;
+     padding-left: 4px;
+} */
+
+/* --- 悬浮提示框 --- */
+tooltip {
+  background: @background;
+  border: 1px solid @color4;
+  border-radius: 10px;
+}
+
+tooltip label {
+  color: @foreground;
+  padding: 8px;
+}

@@ -1,0 +1,164 @@
+{
+    "layer": "top",
+    "position": "bottom",
+
+    "ipc": true,            // 必须开启 IPC 才能接收 Rust 的信号
+    "mode": "dock",         // 默认模式：常驻 (对应 Rust 发送 SIGUSR2)
+    "modifier-reset": "press", // 允许按键或鼠标重置状态
+    "exclusive": true,      // 占用空间
+
+    "on-sigusr1": "hide",
+    "on-sigusr2": "show",
+
+    "height": 38,
+    "spacing": 4,
+    "modules-left": ["wlr/taskbar"],
+    // "modules-center": ["clock", "custom/trash", "custom/theme", "custom/brightness", "pulseaudio"],
+    "modules-center": ["group/bottom"],
+    "modules-right": ["custom/nvidia", "group/hardware", "network", "tray"],
+    // "modules-right": ["group/right"],
+    "output": "HDMI-A-2",
+
+    // Modules configuration
+    "sway/mode": {
+        "format": "<span style=\"italic\">{}</span>"
+    },
+
+    "wlr/taskbar": {
+        "format": "{icon}",
+        "on-click": "activate",
+        "on-click-middle": "close",
+        "rewrite": {
+            "Firefox Web Browser": "Firefox"
+        }
+    },
+
+    "clock": {
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "format": "{:%Y-%m-%d %a %H:%M:%S}",
+        "interval": 1
+    },
+
+    "custom/trash": {
+        "format": "{}",
+        "exec": "~/.config/waybar/scripts/trash_module.sh",
+        "interval": 10,
+        "return-type": "json",
+        "on-click": "nautilus trash:///",
+        "on-double-click": "nautilus trash:///",
+        "on-right-click": "bash -c 'zenity --question --text=\"确定要清空回收站吗？\" && rm -rf ~/.local/share/Trash/*'"
+    },
+
+    "custom/theme": {
+        "format": "{}",
+        "exec": "/home/hr/.config/waybar/scripts/toggle_dark_mode.sh check",
+        "interval": 1,
+        "return-type": "json",
+        "on-click": "/home/hr/.config/waybar/scripts/toggle_dark_mode.sh exec",
+        "tooltip": false
+    },
+
+    "custom/brightness": {
+        "format": "🔆 {percentage}%",
+        "return-type": "json",
+        "exec": "~/.config/waybar/scripts/brightness_ddc.sh get",
+        "on-scroll-up": "~/.config/waybar/scripts/brightness_ddc.sh up",
+        "on-scroll-down": "~/.config/waybar/scripts/brightness_ddc.sh down",
+        "interval": "once",
+        "signal": 1
+    },
+
+    "pulseaudio": {
+        "format": "{icon} {volume}% {format_source}",
+        "on-click": "/home/hr/.config/waybar/scripts/audio_module.sh get | fuzzel --dmenu --prompt='选择输出设备: ' | /home/hr/.config/waybar/scripts/audio_module.sh switch",
+        "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
+        // "format-bluetooth": "{volume}% {icon} 🔹 {format_source}",
+        // "format-bluetooth-muted": "🔇 {icon} 🔹 {format_source}",
+        "format-muted": "🔇 {format_source}",
+        "format-source": "🎤 {volume}%",
+        "format-source-muted": "🚫",
+        "format-icons": {
+            "headphone": "🎧",
+            "hands-free": "🎧",
+            "headset": "🎧",
+            "phone": "📞",
+            "portable": "📱",
+            "car": "🚗",
+            "default": ["🔈", "🔉", "🔊"]
+        }
+    },
+
+    "group/bottom": {
+        "orientation": "inherit",
+        "modules": [
+            "clock",
+            "custom/trash",
+            "custom/theme",
+            "custom/brightness",
+            "pulseaudio"
+        ],
+        "drawer": {
+            "transition-left-to-right": false
+        }
+    },
+
+    "custom/nvidia": {
+        "format": "{}",
+        "return-type": "json",
+        "exec": "/home/hr/.config/waybar/scripts/gpu_info.sh",
+        "interval": 2,
+        "on-click": "kitty -e watch -n 1 nvidia-smi",
+        "tooltip": true,
+        "escape": false
+    },
+
+    "cpu": {
+        "format": "💻 {usage}%",
+        "tooltip": false,
+        "interval": 2
+    },
+
+    "memory": {
+        "format": "🧠 {used}GB",
+        "tooltip": false,
+        "interval": 2
+    },
+
+    "group/hardware": {
+        "orientation": "inherit",
+        "modules": [
+            "cpu",
+            "memory"
+        ],
+        "tooltip": true
+    },
+
+    "network": {
+        "format-ethernet": "🌐 ⬇{bandwidthDownBytes} ⬆{bandwidthUpBytes}",
+        "format-wifi": "📶 {essid} ⬇{bandwidthDownBytes} ⬆{bandwidthUpBytes}",
+        "format-linked": "{ifname} (No IP)",
+        "format-disconnected": "⚠️ Disconnected",
+        "tooltip-format": "{ifname} via {gwaddr}",
+        "interval": 2
+    },
+
+    "tray": {
+        "orientation": "inherit",
+        "spacing": 10
+    },
+
+    "group/right": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 500,
+            "transition-left-to-right": false
+        },
+        "modules": [
+            "tray",
+            "network",
+            // "group/hardware",
+            "custom/nvidia"
+        ]
+    }
+}

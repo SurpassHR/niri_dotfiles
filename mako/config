@@ -1,0 +1,44 @@
+# ~/.config/mako/config
+
+# --- 字体与布局 ---
+font=Maple Mono NF CN 11
+width=350
+height=150
+margin=20
+padding=15
+border-size=2
+border-radius=8
+
+# --- 颜色 (这里使用的是 Catppuccin Mocha 配色) ---
+background-color=#1e1e2eff
+text-color=#cdd6f4ff
+border-color=#cba6f7ff
+
+# --- 图标设置 ---
+icons=1
+max-icon-size=48
+# 如果您想指定使用系统图标主题 (需要确保 Moka 图标已安装)
+icon-path=/usr/share/icons/Moka/48x48/apps:/usr/share/icons/hicolor/48x48/apps
+
+# --- 默认行为 ---
+default-timeout=5000
+ignore-timeout=1
+
+# 针对应用名为 "Spotify" 的通知
+[app-name="Spotify"]
+border-color=#1db954
+icon-path=/usr/share/icons/Moka/48x48/apps
+
+# 针对“低优先级”通知 (Low urgency)
+[urgency=low]
+border-color=#313244
+default-timeout=2000
+
+# 针对“紧急”通知 (Critical urgency)
+[urgency=critical]
+border-color=#f38ba8
+text-color=#f38ba8
+background-color=#1e1e2e
+default-timeout=0
+# 添加闪烁效果或加粗边框
+border-size=4
